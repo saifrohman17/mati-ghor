@@ -1,8 +1,53 @@
 
+
 {
-  "store": {
-    "name": "মাটির ঘর",
-    "whatsapp": "01340058356"
-  },
-  "products": []
+  "shop": "মাটির ঘর",
+  "whatsapp": "8801340058356",
+  "products": [
+    {
+      "id": 1,
+      "name": "মাটির থালা",
+      "size": "মাঝারি",
+      "price": 150,
+      "shape": "plate",
+      "color": "#b8754d",
+      "available": true
+    },
+    {
+      "id": 2,
+      "name": "মাটির বাটি",
+      "size": "মাঝারি",
+      "price": 100,
+      "shape": "bowl",
+      "color": "#a65e3b",
+      "available": true
+    },
+    {
+      "id": 3,
+      "name": "মাটির কাপ",
+      "size": "সাধারণ",
+      "price": 80,
+      "shape": "cup",
+      "color": "#c28a61",
+      "available": true
+    },
+    {
+      "id": 4,
+      "name": "মাটির জগ",
+      "size": "বড়",
+      "price": 350,
+      "shape": "jug",
+      "color": "#a96b48",
+      "available": true
+    },
+    {
+      "id": 5,
+      "name": "মাটির হাঁড়ি",
+      "size": "মাঝারি",
+      "price": 250,
+      "shape": "pot",
+      "color": "#94583b",
+      "available": true
+    }
+  ]
 }
