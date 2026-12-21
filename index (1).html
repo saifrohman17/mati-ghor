@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>মাটির থালা-বাসন</title>
+<meta name="claude:search" content="মাটির থালা, বাটি, কাপ, জগ ও হাঁড়ি বিক্রির বাংলা অনলাইন দোকান। ক্রেতা পণ্য বেছে কার্টে যোগ করে নাম ও ঠিকানা দিয়ে হোয়াটসঅ্যাপে অর্ডার পাঠায়। মাটির রঙের উষ্ণ ডিজাইন, মোবাইল-ফ্রেন্ডলি। কুমোরের দোকান বা হস্তশিল্প শপ নামেও পরিচিত।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<style>
+/* layout: সরু একক কলাম মোবাইলে, ডেস্কটপে ৩ কলামের গ্রিড */
+:root{--bg:#f2eee8;--card:#fbf9f6;--ink:#2a2420;--muted:#6f655d;--clay:#b2512a;--glaze:#1e5e5a;--line:#ddd5ca;
+--f-display:"Tiro Bangla","Hind Siliguri",serif;--f-body:"Hind Siliguri",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e1a17;--card:#282320;--ink:#f1ebe4;--muted:#a69b90;--clay:#e08a5f;--glaze:#6cc0b9;--line:#3b3430;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1e1a17;--card:#282320;--ink:#f1ebe4;--muted:#a69b90;--clay:#e08a5f;--glaze:#6cc0b9;--line:#3b3430;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.brand{font-family:var(--f-display);font-size:1.35rem;color:var(--clay)}
+.cartbtn{border:1px solid var(--clay);background:transparent;color:var(--clay);font:600 .95rem var(--f-body);padding:8px 14px;border-radius:999px;cursor:pointer}
+.cartbtn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--glaze);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+</style>
+<header>
+  <div class="brand">মাটির ঘর</div>
+  <button class="cartbtn" id="open-cart" type="button">কার্ট (<span id="cart-count">০</span>)</button>
+</header>
+
+<style>
+.hero{padding:36px 0 20px;display:grid;gap:10px}
+.hero h1{font-family:var(--f-display);font-weight:400;font-size:clamp(1.9rem,6vw,3rem);line-height:1.25;margin:0;text-wrap:balance}
+.hero p{margin:0;color:var(--muted);max-width:52ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.facts span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.9rem;color:var(--muted)}
+</style>
+<section class="wrap hero">
+  <h1>হাতে গড়া মাটির থালা, বাটি ও হাঁড়ি</h1>
+  <p>গ্রামের কুমোরের হাতে তৈরি, পোড়ানো ও টেকসই মাটির বাসন। পছন্দ করুন, কার্টে রাখুন, হোয়াটসঅ্যাপে অর্ডার পাঠান।</p>
+  <div class="facts"><span>ক্যাশ অন ডেলিভারি</span><span>সারা বাংলাদেশে ডেলিভারি</span><span>সব পণ্য হাতে তৈরি</span></div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;padding:8px 0 40px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.item svg{width:100%;height:auto;aspect-ratio:1/1;background:var(--bg);border-radius:10px}
+.item h3{margin:4px 0 0;font-size:1.05rem;font-weight:600}
+.item .sz{font-size:.85rem;color:var(--muted)}
+.item .pr{font-weight:700;color:var(--glaze);font-size:1.1rem}
+.add{margin-top:auto;border:0;background:var(--clay);color:#fff;font:600 .95rem var(--f-body);padding:10px;border-radius:10px;cursor:pointer}
+.note{font-size:.85rem;color:var(--muted);padding-bottom:24px}
+</style>
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <p class="note">নমুনা পণ্য ও দাম।</p>
+</main>
+
+<style>
+#drawer{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;justify-content:flex-end;z-index:20}
+#drawer.on{display:flex}
+.panel{width:min(440px,100%);height:100%;background:var(--bg);overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.panel h2{font-family:var(--f-display);font-weight:400;margin:0;font-size:1.4rem}
+.top{display:flex;justify-content:space-between;align-items:center}
+.x{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.1rem;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.15rem;padding:6px 0}
+label{font-size:.9rem;color:var(--muted);display:block;margin-bottom:2px}
+input,textarea{width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.field{display:grid;gap:2px}
+.send{border:0;background:var(--glaze);color:#fff;font:700 1rem var(--f-body);padding:13px;border-radius:10px;cursor:pointer}
+.empty{color:var(--muted);padding:20px 0}
+.err{color:#c0392b;font-size:.9rem;min-height:1.2em}
+</style>
+<div id="drawer" aria-hidden="true">
+  <div class="panel" role="dialog" aria-label="কার্ট">
+    <div class="top"><h2>আপনার কার্ট</h2><button class="x" id="close-cart" type="button">বন্ধ</button></div>
+    <div id="lines"></div>
+    <div class="total"><span>মোট</span><span id="total">৳০</span></div>
+    <div class="field"><label for="f-name">আপনার নাম</label><input id="f-name" autocomplete="name"></div>
+    <div class="field"><label for="f-phone">মোবাইল নম্বর</label><input id="f-phone" type="tel" autocomplete="tel"></div>
+    <div class="field"><label for="f-addr">পূর্ণ ঠিকানা</label><textarea id="f-addr" rows="3"></textarea></div>
+    <div class="err" id="err"></div>
+    <button class="send" id="send" type="button">হোয়াটসঅ্যাপে অর্ডার পাঠান</button>
+  </div>
+</div>
+
+<style>
+footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;color:var(--muted);font-size:.9rem}
+</style>
+<footer>মাটির ঘর · ফোন ও হোয়াটসঅ্যাপ: <span id="ph"></span></footer>
+
+<script>
+let WHATSAPP="", SHOP="মাটির ঘর", PRODUCTS=[];
+/* ===== এর নিচে বদলানোর দরকার নেই ===== */
+const bn = n => Number(n).toLocaleString("bn-BD");
+const SHAPES = {
+  plate:c=>`<ellipse cx="60" cy="72" rx="52" ry="17" fill="${c}"/><ellipse cx="60" cy="68" rx="40" ry="11" fill="#fff" fill-opacity=".22"/>`,
+  bowl:c=>`<path d="M12 56H108C108 92 86 108 60 108C34 108 12 92 12 56Z" fill="${c}"/><ellipse cx="60" cy="56" rx="48" ry="9" fill="#fff" fill-opacity=".25"/>`,
+  cup:c=>`<path d="M32 44H86L80 98Q59 108 38 98Z" fill="${c}"/><path d="M86 54Q110 54 105 76Q100 90 82 88" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/><ellipse cx="59" cy="44" rx="27" ry="6" fill="#fff" fill-opacity=".25"/>`,
+  jug:c=>`<path d="M44 26H76L82 48C98 62 96 100 60 106C24 100 22 62 38 48Z" fill="${c}"/><path d="M80 36Q104 36 100 60" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/><rect x="42" y="64" width="36" height="6" rx="3" fill="#fff" fill-opacity=".25"/>`,
+  pot:c=>`<path d="M34 36H86V44C108 54 108 100 60 106C12 100 12 54 34 44Z" fill="${c}"/><rect x="30" y="30" width="60" height="9" rx="4" fill="${c}"/><rect x="26" y="66" width="68" height="6" rx="3" fill="#fff" fill-opacity=".25"/>`,
+  vase:c=>`<path d="M50 16H70V38C92 50 92 100 60 106C28 100 28 50 50 38Z" fill="${c}"/><rect x="38" y="68" width="44" height="6" rx="3" fill="#fff" fill-opacity=".25"/>`
+};
+const cart = {};
+const $ = id => document.getElementById(id);
+function drawGrid(){
+  $("ph").textContent = WHATSAPP;
+  $("grid").innerHTML = PRODUCTS.map(p => `
+  <article class="item">
+    <svg viewBox="0 0 120 120" role="img" aria-label="${p.name}">${SHAPES[p.shape](p.color)}</svg>
+    <h3>${p.name}</h3><div class="sz">${p.size}</div><div class="pr">৳${bn(p.price)}</div>
+    ${p.available===false?'<button class="add" type="button" disabled style="opacity:.5">স্টকে নেই</button>':`<button class="add" type="button" data-id="${p.id}">কার্টে রাখুন</button>`}
+  </article>`).join("");
+}
+fetch("products.json?v="+Date.now()).then(r=>r.json()).then(d=>{
+  WHATSAPP=d.whatsapp; SHOP=d.shop||SHOP; PRODUCTS=d.products; drawGrid();
+}).catch(()=>{ $("grid").innerHTML='<p class="empty">পণ্যের তালিকা লোড হয়নি। পরে আবার চেষ্টা করুন।</p>'; });
+function render(){
+  const ids = Object.keys(cart);
+  const count = ids.reduce((s,i)=>s+cart[i],0);
+  $("cart-count").textContent = bn(count);
+  let total = 0;
+  $("lines").innerHTML = ids.length ? ids.map(i=>{
+    const p = PRODUCTS.find(x=>x.id==i); total += p.price*cart[i];
+    return `<div class="line"><div><strong>${p.name}</strong><div class="sz">${p.size} · ৳${bn(p.price)}</div></div>
+      <div class="qty"><button type="button" data-d="-1" data-id="${i}" aria-label="কমান">−</button><span>${bn(cart[i])}</span><button type="button" data-d="1" data-id="${i}" aria-label="বাড়ান">+</button></div></div>`;
+  }).join("") : `<div class="empty">কার্ট খালি। পছন্দের পণ্য যোগ করুন।</div>`;
+  $("total").textContent = "৳"+bn(total);
+}
+document.addEventListener("click", e=>{
+  const t = e.target.closest("button"); if(!t) return;
+  if(t.classList.contains("add")){ cart[t.dataset.id]=(cart[t.dataset.id]||0)+1; render(); $("drawer").classList.add("on"); }
+  if(t.dataset.d){ const i=t.dataset.id; cart[i]=(cart[i]||0)+Number(t.dataset.d); if(cart[i]<=0) delete cart[i]; render(); }
+});
+$("open-cart").onclick = ()=>$("drawer").classList.add("on");
+$("close-cart").onclick = ()=>$("drawer").classList.remove("on");
+$("drawer").addEventListener("click", e=>{ if(e.target===$("drawer")) $("drawer").classList.remove("on"); });
+$("send").onclick = ()=>{
+  const ids = Object.keys(cart), name=$("f-name").value.trim(), phone=$("f-phone").value.trim(), addr=$("f-addr").value.trim();
+  if(!ids.length){ $("err").textContent="আগে কার্টে পণ্য যোগ করুন।"; return; }
+  if(!name||!phone||!addr){ $("err").textContent="নাম, মোবাইল নম্বর ও ঠিকানা লিখুন।"; return; }
+  $("err").textContent="";
+  let total=0;
+  const rows = ids.map(i=>{const p=PRODUCTS.find(x=>x.id==i); total+=p.price*cart[i]; return `• ${p.name} (${p.size}) × ${bn(cart[i])} = ৳${bn(p.price*cart[i])}`;});
+  const msg = `${SHOP}-এ অর্ডার\n\n${rows.join("\n")}\n\nমোট: ৳${bn(total)} (ক্যাশ অন ডেলিভারি)\n\nনাম: ${name}\nমোবাইল: ${phone}\nঠিকানা: ${addr}`;
+  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg), "_blank");
+};
+render();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
