@@ -23,10 +23,10 @@
     },
     {
       "id": 3,
-      "name": "মাটির কাপ",
+      "name": "গ্লাস ",
       "size": "সাধারণ",
-      "price": 80,
-      "shape": "cup",
+      "price": 120,
+      "shape": "গ্লাস",
       "color": "#c28a61",
       "available": true
     },
